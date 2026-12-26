@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Quote Calculator — Lô Vũ Phong</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar no-print">
+      <div>
+        <h1>🧾 Freelance Quote Calculator</h1>
+        <p>Tạo phiếu báo giá dự án nhanh gọn (VND / USD), sao chép gửi khách hoặc in PDF.</p>
+      </div>
+      <div class="top-actions">
+        <button id="copyTextBtn" class="btn btn-outline">Sao chép tin nhắn</button>
+        <button id="printBtn" class="btn btn-primary">In / Xuất PDF</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel no-print">
+        <h2>Thông tin báo giá</h2>
+        <div class="grid-2">
+          <label>
+            <span>Người báo giá (Freelancer)</span>
+            <input id="senderName" type="text" value="Lô Vũ Phong" />
+          </label>
+          <label>
+            <span>Liên hệ (Email / SĐT)</span>
+            <input id="senderContact" type="text" value="vphongg20@gmail.com" />
+          </label>
+          <label>
+            <span>Khách hàng</span>
+            <input id="clientName" type="text" value="Shop Minh Anh" />
+          </label>
+          <label>
+            <span>Tên dự án</span>
+            <input id="projectTitle" type="text" value="Thiết kế Landing Page &amp; Làm sạch dữ liệu" />
+          </label>
+          <label>
+            <span>Tiền tệ</span>
+            <select id="currency">
+              <option value="VND" selected>VND (đ)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </label>
+          <label>
+            <span>Hiệu lực báo giá (ngày)</span>
+            <input id="validDays" type="number" min="1" value="7" />
+          </label>
+        </div>
+
+        <div class="items-head">
+          <h3>Hạng mục công việc</h3>
+          <button id="addItemBtn" type="button" class="btn btn-sm btn-outline">+ Thêm hạng mục</button>
+        </div>
+        <div id="itemsEditor" class="items-editor"></div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <label>
+            <span>Giảm giá (%)</span>
+            <input id="discountPct" type="number" min="0" max="100" step="1" value="0" />
+          </label>
+          <label>
+            <span>Thuế / Phí nền tảng (%)</span>
+            <input id="taxPct" type="number" min="0" max="50" step="1" value="0" />
+          </label>
+        </div>
+
+        <label style="margin-top: 12px;">
+          <span>Điều khoản &amp; Ghi chú</span>
+          <textarea id="notes" rows="3">Đặt cọc 30% khi chốt yêu cầu, thanh toán 70% còn lại sau khi nghiệm thu bản hoàn chỉnh. Hỗ trợ chỉnh sửa miễn phí 2 lần.</textarea>
+        </label>
+      </section>
+
+      <section class="quote-sheet" id="quoteSheet">
+        <div class="quote-header">
+          <div>
+            <div class="quote-tag">BÁO GIÁ DỊCH VỤ / PROJECT QUOTE</div>
+            <h2 id="previewProject">Thiết kế Landing Page &amp; Làm sạch dữ liệu</h2>
+            <p class="muted">Khách hàng: <strong id="previewClient">Shop Minh Anh</strong></p>
+          </div>
+          <div class="quote-meta">
+            <div id="previewSender" class="sender-title">Lô Vũ Phong</div>
+            <div id="previewContact" class="muted">vphongg20@gmail.com</div>
+            <div id="previewDate" class="muted"></div>
+          </div>
+        </div>
+
+        <table class="quote-table">
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th class="num">SL</th>
+              <th class="num">Đơn giá</th>
+              <th class="num">Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody id="previewRows"></tbody>
+        </table>
+
+        <div class="totals">
+          <div><span>Tạm tính</span><strong id="subtotalVal">0</strong></div>
+          <div id="discountRow"><span>Giảm giá</span><strong id="discountVal">0</strong></div>
+          <div id="taxRow"><span>Thuế / Phí</span><strong id="taxVal">0</strong></div>
+          <div class="grand-total"><span>Tổng cộng</span><strong id="totalVal">0</strong></div>
+        </div>
+
+        <div class="quote-notes">
+          <h4>Điều khoản &amp; Ghi chú</h4>
+          <p id="previewNotes"></p>
+          <p class="validity" id="previewValidity"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
